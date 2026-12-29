@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: dono-da-bola-sala
+    runtime: node
+    plan: free
+    rootDir: servidor
+    buildCommand: "true"
+    startCommand: npm start
+    healthCheckPath: /endereco

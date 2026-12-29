@@ -1,0 +1,11 @@
+{
+ "name": "dono-da-bola-sala",
+ "private": true,
+ "type": "module",
+ "engines": {
+  "node": ">=22"
+ },
+ "scripts": {
+  "start": "node ferramentas/servidor.mjs --publico"
+ }
+}
