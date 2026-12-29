@@ -80,3 +80,6 @@ html:has(dialog[open]){overflow:hidden}
 .edv label{display:block;margin-top:12px}.edv .eda{margin-bottom:4px}.edv .bol{display:flex;gap:8px;flex-wrap:wrap}.edv .bol button{width:42px;height:42px;min-height:0;border-radius:50%;padding:0;background:var(--b)!important}.edv .bol .on{outline:3px solid var(--a);outline-offset:2px}
 .edv .cab{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:8px}.edv .cab button{padding:4px 4px 6px;height:auto;display:grid;justify-items:center;gap:4px;align-content:start}.edv .cab .rosto{height:66px;width:62px}.edv .cab small{font-size:.8rem;line-height:1.15;color:var(--t)}.edv .cab .on{outline:3px solid var(--a)}
 .topo .rosto{width:42px;height:42px;border-radius:50%;background:var(--c2);flex:none}
+
+/* entrevistas: fala de outra pessoa antes da pergunta, e reações depois */
+.ent>div:first-child{display:grid;gap:10px}.clipe{display:flex;gap:12px;align-items:center;background:color-mix(in srgb,var(--c) 45%,#0b0e14);border-left:4px solid #ffc83d;padding:12px 14px;border-radius:8px}.clipe q{font-size:1.1rem;line-height:1.3;font-style:italic}.clipe small,.ecos small{display:block;opacity:.8}.ecos{display:grid;gap:10px;width:100%;border-top:1px solid #2a3040;padding-top:12px}.ecos>div{display:flex;gap:10px;align-items:center}.ecos p{margin:0}.mesa.ent{padding-top:64px}
