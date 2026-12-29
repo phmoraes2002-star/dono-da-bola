@@ -1,0 +1,1 @@
+(function(){const f=globalThis.fetch.bind(globalThis),r=(c,o)=>Promise.resolve(new Response(JSON.stringify(o),{status:c,headers:{"content-type":"application/json"}}));globalThis.fetch=(u,o)=>{const s=String(u);return s=="endereco"?r(200,{ver:0,cel:[],amigos:[],dono:false,publico:true}):s.startsWith("salvo/")?r(403,{convidado:1}):f(u,o)}})();
