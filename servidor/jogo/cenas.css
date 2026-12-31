@@ -77,3 +77,13 @@
 .c-vivo .vt em{color:#fff}.b-eu{height:min(26dvh,210px);display:flex;justify-content:center;margin-bottom:8px}.b-eu>*{height:100%;width:auto;aspect-ratio:1;border-radius:12px}.b-vivo:has(.lnc,.mira) .b-eu{display:none}@media(max-height:600px){.b-eu{height:18dvh}}
 .b-f small{display:block}.b-vivo .vt em{white-space:nowrap}.b-vivo .vt button{white-space:nowrap}
 @media(max-height:740px){.vivo.rev .parc{display:none}.c-dec .vivo.rev .meio .lnc{width:min(560px,100%,54dvh)}.vivo.rev .meio .bt button{min-height:40px;padding-block:7px}.vivo.rev .dec-f{margin:2px 0}}
+/* abertura: o escudo é o dono da tela; o craque aparece num círculo pequeno */
+.abre .lado .mg,.abre .b.lado .mg{position:relative;inset:auto;opacity:1;grid-row:1}
+.abre .lado .mg img{display:block;width:min(270px,58vw);height:24dvh;object-fit:contain;filter:drop-shadow(0 10px 20px #000a)}
+.abre .lado>b{grid-row:2;margin:4px 0 6px}
+.abre .lado .rec{grid-row:3;width:76px;height:76px;border-radius:50%;overflow:hidden;background:#0007;box-shadow:0 0 0 3px #fffc;animation:none}
+.abre .lado .rec>*{object-fit:cover;object-position:top}
+.abre .b.lado .rec{grid-row:1}.abre .b.lado .mg{grid-row:2}.abre .b.lado>b{grid-row:3;margin:6px 0 0}
+@media(orientation:portrait){.c-ent.ouro .abre .lado .mg img,.c-ent.prata .abre .lado .mg img{height:19dvh}.c-ent.ouro .abre .lado .rec,.c-ent.prata .abre .lado .rec{width:60px;height:60px}}
+@media(orientation:landscape){.abre .lado .mg img{width:min(420px,32vw);height:min(42dvh,420px)}.abre .b.lado .mg{grid-row:1}.abre .b.lado>b{grid-row:2;margin:4px 0 6px}.abre .b.lado .rec{grid-row:3}}
+dialog.c-ent{overflow:hidden}

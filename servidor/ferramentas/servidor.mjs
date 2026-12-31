@@ -4,6 +4,8 @@
 // Opções: --porta=8124 --salvos=pasta. --publico: pra hospedar na internet, sem nenhuma carreira no servidor (usa a variável PORT).
 import http from "node:http";import fs from "node:fs";import path from "node:path";import os from "node:os";import zlib from "node:zlib";import crypto from "node:crypto";import {exec} from "node:child_process";import {fileURLToPath} from "node:url";import * as salas from "./salas.mjs";
 const aqui=path.dirname(fileURLToPath(import.meta.url)),raiz=path.resolve(aqui,"../jogo"),arg=k=>process.argv.find(a=>a.startsWith(`--${k}=`))?.split("=")[1],pub=true,cel=pub||process.argv.includes("--celular"),VER=7,salvos=path.resolve(arg("salvos")||path.join(aqui,"../salvos"));
+// aberto pela entrada única (pasta entrada/): o menu ganha "Trocar de esporte" e o jogo fecha junto com ela
+const portal=+arg("portal")||0;if(portal)process.stdin.resume().on("end",()=>{process.emit("SIGTERM");process.exit()}).on("error",()=>{});
 let porta=+arg("porta")||+process.env.PORT||8123;const MODOS={dono:"carreira",dono2:"carreira-2",dono3:"carreira-3",tecnico:"tecnico",tecnico2:"tecnico-2",tecnico3:"tecnico-3",jogador:"jogador",jogador2:"jogador-2",jogador3:"jogador-3"},arqDe=m=>path.join(salvos,MODOS[m]+".json");
 const tp={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg"};
 const ips=()=>[];
@@ -24,7 +26,7 @@ const manda=(q,r,f,b)=>{const e=path.extname(f),h={"content-type":tp[e]||"applic
 const srv=http.createServer((q,r)=>{let u,pr;try{const x=new URL(q.url,"http://x");u=decodeURIComponent(x.pathname);pr=x.searchParams}catch{r.writeHead(400).end();return}
  if(u=="/carreira")u="/salvo/dono";const m=/^\/salvo\/((?:dono|tecnico|jogador)[23]?)$/.exec(u);
  if(m){if(!dono(q))return js(r,403,{convidado:1});if(q.method=="PUT")return gravar(q,r,m[1]);return fs.readFile(arqDe(m[1]),"utf8",(e,t)=>js(r,200,e?"null":t))}
- if(u=="/endereco"){const l=cel&&!pub?ips().map(i=>`http://${i}:${porta}`):[],d=dono(q);return js(r,200,{ver:VER,cel:d?l.map(x=>`${x}/?k=${chave}`):[],amigos:l,dono:d,publico:pub})}
+ if(u=="/endereco"){const l=cel&&!pub?ips().map(i=>`http://${i}:${porta}`):[],d=dono(q);return js(r,200,{ver:VER,portal,cel:d?l.map(x=>`${portal?x.replace(/\d+$/,portal):x}/?k=${chave}`):[],amigos:l,dono:d,publico:pub})}
  if(u=="/sala"&&q.method=="POST")return corpo(q,r,2e3,g=>js(r,200,salas.criar(g||{})));
  const s=/^\/sala\/([A-Za-z]{4})(?:\/(entrar|acao|eventos|liga))?$/.exec(u);
  if(s){const c=s[1].toUpperCase();if(!s[2]){const e=salas.existe(c);return js(r,e?200:404,e||{})}if(s[2]=="eventos")return salas.escuta(c,pr.get("tk"),q,r);if(s[2]=="liga"){const l=salas.liga(c,pr.get("tk"));return js(r,l?200:404,l||{})}if(q.method!="POST")return js(r,405,{});return corpo(q,r,8e3,g=>s[2]=="entrar"?js(r,200,salas.entrar(c,g?.nome,g?.tk,g?.cara)):(e=>js(r,200,e?{erro:e}:{ok:1}))(salas.acao(c,g?.tk,String(g?.a),g?.v)))}

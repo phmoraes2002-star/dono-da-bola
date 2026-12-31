@@ -1,0 +1,38 @@
+// Peças pra desenhar as taças e as aberturas de jogo grande. O desenho de cada campeonato fica em tacas-desenho.js.
+(function(){const V=globalThis.V,ID=globalThis.IDENT,velho=V.trofeu;let n=0;
+const MT={prata:["#59616d","#f7fafd","#a7b1bf","#ffffff","#5c6470"],ouro:["#8a5a12","#ffe9a3","#d79a2b","#fff3c4","#8c5b10"],bronze:["#4f2b10","#eec39a","#a2622f","#ffe0c0","#573014"],rosa:["#7c4a2c","#ffd9bf","#cf9270","#fff0e4","#7a4526"],preta:["#07080a","#4a4f59","#15171b","#5c626d","#060708"],madeira:["#2c1607","#8d5a30","#5b3413","#9c6a3c","#2a1405"]};
+// peças comuns: cada uma devolve o pedaço de SVG já com o metal
+const Q=V.PECA={
+ base:(f,w=64,y=196,h=22,t=8)=>`<path d="M${60-w/2+t} ${y}h${w-2*t}l${t} ${h}H${60-w/2}Z" fill="${f}"/>`,
+ caixa:(f,x,y,w,h,r=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`,
+ // corpo de perfil: [meia largura, altura] de cima pra baixo, com curva suave
+ corpo:(f,p,l="#0003")=>{let e=`M${60-p[0][0]} ${p[0][1]}`,d="";for(let i=1;i<p.length;i++){const[a,b]=p[i-1],[c,z]=p[i],m=(b+z)/2;e+=`C${60-a} ${m} ${60-c} ${m} ${60-c} ${z}`}const u=p.at(-1);d+=`L${60+u[0]} ${u[1]}`;for(let i=p.length-1;i>0;i--){const[a,b]=p[i],[c,z]=p[i-1],m=(b+z)/2;d+=`C${60+a} ${m} ${60+c} ${m} ${60+c} ${z}`}return`<path d="${e}${d}Z" fill="${f}" stroke="${l}" stroke-width="1"/>`},
+ boca:(f,w,y,dentro="#3a3f48")=>`<ellipse cx="60" cy="${y}" rx="${w}" ry="${(w*.17).toFixed(1)}" fill="${dentro}" stroke="${f}" stroke-width="3"/>`,
+ alcas:(d,f,w=6,s="#0005")=>["",'transform="matrix(-1 0 0 1 120 0)"'].map(t=>`<g ${t} fill="none" stroke-linecap="round"><path d="${d}" stroke="${s}" stroke-width="${w+2.5}"/><path d="${d}" stroke="${f}" stroke-width="${w}"/></g>`).join(""),
+ anel:(f,w,y,h=5)=>`<ellipse cx="60" cy="${y}" rx="${w}" ry="${h}" fill="${f}" stroke="#0003"/>`,
+ bola:(f,y,r,x=60)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#0003"/>`,
+ gomos:(y,r,c="#0006",x=60)=>`<g transform="translate(${x} ${y}) scale(${r/20})" fill="none" stroke="${c}" stroke-width="1.600"><path d="M0-8L7.600-2.500 4.700 6.500H-4.700L-7.600-2.500ZM0-8V-19M7.600-2.500L18-6M4.700 6.500L11 16M-4.700 6.500L-11 16M-7.600-2.500L-18-6"/></g>`,
+ pedra:(c,x,y,r=3)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff8" stroke-width=".8"/>`,
+ fita:(cs,d,w=7)=>cs.map((c,i)=>`<path d="${d}" transform="translate(0 ${i*w*.8})" fill="none" stroke="${c}" stroke-width="${w}"/>`).join(""),
+ friso:(x,y,w,h,k,c="#0002")=>Array.from({length:k},(_,i)=>`<path d="M${(x+w/(k-1)*i).toFixed(1)} ${y}v${h}" stroke="${c}" stroke-width="1.200"/>`).join(""),
+ estrela:(f,x,y,r)=>`<path d="${Array.from({length:10},(_,i)=>{const a=Math.PI*i/5-Math.PI/2,u=i%2?r*.42:r;return`${i?"L":"M"}${(x+Math.cos(a)*u).toFixed(1)} ${(y+Math.sin(a)*u).toFixed(1)}`}).join("")}Z" fill="${f}" stroke="#0003" stroke-width=".8"/>`,
+ plaquinhas:(f,x,y,c,l,w=8,h=5,g=3)=>Array.from({length:c*l},(_,i)=>`<rect x="${x+(i%c)*(w+g)}" y="${y+Math.floor(i/c)*(h+g)}" width="${w}" height="${h}" rx=".8" fill="${f}"/>`).join(""),
+ brilho:(d,o=.45)=>`<path d="${d}" fill="#fff" opacity="${o}"/>`};
+V.trofeu=(c="",k,de)=>{if(k=="sel"&&de)k="sel_"+(globalThis.J.SEL?.[String(de).replace("sel:","")]?.[1]||"am");const t=k&&V.TACAS?.[k];if(!t)return velho(c);const g="tx"+n++,cs=t.m||["prata"],grd=cs.map((m,i)=>`<linearGradient id="${g}${i}">${MT[m].map((x,j)=>`<stop offset="${[0,.22,.45,.7,1][j]}" stop-color="${x}"/>`).join("")}</linearGradient>`).join(""),f=cs.map((_,i)=>`url(#${g}${i})`);let nm;try{nm=globalThis.J.compNome(k)}catch(e){}return`<svg class="trofeu ${c}" viewBox="0 0 120 220" role="img" aria-label="Taça: ${nm||"campeonato"}"><defs>${grd}</defs>${t.d(...f)}</svg>`};
+// ---------- cores de cada campeonato
+const corDe=k=>ID.COR[k]||ID.COR[k?.startsWith("sel_")?"sel_am":"bra2"]||["#0b1020","#2a3554","#ffffff"];V.corComp=corDe;
+V.tinta=k=>{const[a,b,c]=corDe(k);return`--f1:${a};--f2:${b};--fd:${c}`};// jogo dos modos Técnico e Jogador: mesma abertura, com os nomes de campo deles
+V.abreJogo=(j,o)=>{if(!V.roupa(j)[0]||document.querySelector("#pl[open] .jgr-in"))return false;V.abertura({...j,casa:j.a,fora:j.b},o);return true};
+V.efeito=(j,s)=>!s?"":j.cla?`<p class="jgr-ef ${s>0?"ok":"no"}">${j.cla}: ${s>0?"torcida e vestiário em festa.":"derrota que pesa no vestiário e na torcida."}</p>`:j.fn&&s<0&&!/\(ida\)/.test(j.comp)?`<p class="jgr-ef no">Final perdida dói: o vestiário sentiu o golpe.</p>`:"";
+V.veste=(d,k)=>{const[a,b,c]=corDe(k);d.style.setProperty("--f1",a);d.style.setProperty("--f2",b);d.style.setProperty("--fd",c);return d};
+// jogo que merece roupa própria: final (cores da competição) ou clássico (vermelho)
+V.roupa=x=>x.fn?["jgr jgr-fin",x.k]:x.cla?["jgr jgr-cla","cla"]:["",null];
+V.vesteJogo=(d,x)=>{const[c,k]=V.roupa(x);if(c){d.classList.add(...c.split(" "));V.veste(d,k)}return d};
+// lista de rivais do clube: os de sempre e os que nasceram da briga por taça
+const TPCLA={c:"mesma cidade",e:"vizinhos",h:"clássico nacional",r:"disputa por taça"};
+V.rivais=(t,nome,logo)=>{const l=globalThis.J.rivais(t),f=l.filter(x=>x.tp!="r"),r=l.filter(x=>x.tp=="r"),li=(x,d)=>`<div class="j">${logo(x.t,"mini")}<span class="x"><b>${nome(x.t)}</b><small>${d}</small></span>${x.tp=="r"?`<span class="r"><span class="tag ${x.on?"am":""}">${x.on?x.v>=75?"pegando fogo":"clássico":x.v>=30?"esquentando":"no radar"}</span></span>`:""}</div>`;return`<h2>Rivais de sempre</h2><div class="cx">${f.map(x=>li(x,`${x.n} · ${TPCLA[x.tp]}`)).join("")||"Nenhum clássico fixo."}</div><h2>Rivalidades do momento</h2><p class="m">Nascem de final, mata-mata e briga por título. Sem disputa, esfriam com os anos.</p><div class="cx">${r.map(x=>li(x,x.on?x.n:x.v>=30?"Mais uma disputa grande e vira clássico":"Já brigaram por taça")).join("")||"Nenhuma por enquanto."}</div>`};
+const TXCLA={c:"Quem ganha manda na cidade. Quem perde ouve a semana inteira: a moral do time cai junto.",e:"Vizinhos que não se bicam. Quem perde volta pra casa em silêncio, e a moral do time cai junto.",h:"Cidades diferentes, rivalidade de décadas. O país para pra ver, e perder pesa na moral do time.",r:"Essa rivalidade nasceu da briga por taça. Ninguém aqui aceita perder pro outro, e a moral do time sente.",sel:"Dois países parados na frente da TV. Perder esse jogo não se esquece.",x:"Jogo que ninguém aceita perder. A moral do time vai junto com o placar."};
+// abertura: a tela que vem antes da bola rolar
+V.abertura=(x,o)=>{const fin=!!x.fn,cla=x.cla,k=fin?x.k:"cla",ida=/\(ida\)/.test(x.comp),volta=/\(volta\)/.test(x.comp),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+ const d=V.cena(`<div class="jgr-luz" aria-hidden="true"></div><div class="jgr-in"><small>${esc(fin?globalThis.J.compNome(x.k):x.comp)}</small>${fin?V.trofeu("",x.k):""}<h1>${fin?ida?"Final: a ida":volta?"Final: a volta":"A grande final":esc(cla)}</h1>${fin&&cla?`<p class="jgr-c">${esc(cla)}</p>`:""}<div class="jgr-t"><div>${o.logo(x.casa)}<b>${esc(o.nome(x.casa))}</b></div><i>x</i><div>${o.logo(x.fora)}<b>${esc(o.nome(x.fora))}</b></div></div>${x.sede?`<p class="jgr-s">${esc(x.sede)}</p>`:""}<p>${esc(o.txt||(fin?volta&&x.ida?x.ida>0?`Vocês chegam com ${x.ida} de vantagem.`:`É preciso tirar ${-x.ida} de diferença.`:ida?"São dois jogos. Hoje começa.":"Um jogo. A taça já está no gramado.":TXCLA[globalThis.J.tipoCla?.(x.casa,x.fora)]||TXCLA.x))}</p><button class="p" data-a="${o.acao}" data-v="${o.v||""}">${o.bt||"Entrar em campo"}</button></div>`,{cls:"c-abre jgr "+(fin?"jgr-fin":"jgr-cla"),aoFechar:null});V.veste(d,k);V.torcida(6,fin?.1:.13);if(cla&&!fin)V.buzina();return d};
+})();

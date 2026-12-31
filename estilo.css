@@ -131,3 +131,16 @@ body:has(#jg:not([hidden])) #av{top:auto;bottom:calc(148px + env(safe-area-inset
 .ud-log{list-style:none;margin:8px 0 0;padding:0;max-height:300px;overflow-y:auto}.ud-log li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--l)}.ud-log li:first-child{border-top:0}.ud-log b{font-variant-numeric:tabular-nums}.ud-log .am span{color:var(--a)}.ud-log .ok span{color:var(--ok)}.ud-log .no span{color:var(--no)}.ud-log .liga{opacity:.75}
 .ud-f{border-color:var(--time)}.ud-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}.ud-l button{display:flex;align-items:center;gap:8px;min-width:0;text-align:left}.ud-l img,.ud-t img{width:26px;height:26px;object-fit:contain;flex:none}.ud-t{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;align-items:center}
 .ud-m{display:flex;align-items:center;gap:10px;margin:10px 0;padding:8px 12px;border:1px solid var(--a);border-radius:8px;position:sticky;top:0;z-index:5;background:var(--c)}.ud-m b{font:700 1.3rem/1 var(--cond)}.ud-m span{flex:1;min-width:0;font-size:.92rem}.ud-m button{flex:none}
+/* cartão de jogo: o escudo manda, o craque vem pequeno embaixo */
+.mb-due{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin:14px 0 10px}
+.mb-due>div{display:grid;justify-items:center;align-content:start;gap:8px;min-width:0}
+.mb-due>div>img{width:min(180px,33vw);height:min(180px,33vw);object-fit:contain;filter:drop-shadow(0 6px 12px #0009)}
+.mb-due>div>b{font:700 clamp(1.3rem,5vw,2rem)/1.05 var(--cond);overflow-wrap:anywhere}
+.mb-due>strong{font:700 clamp(2.4rem,9vw,4.6rem)/1 var(--cond)}
+.mb-due>strong i{font-style:normal;opacity:.6;margin:0 5px}
+.mb-cq{display:flex;max-width:100%;align-items:center;gap:9px;text-align:left}
+.mb-cq .rec{width:46px;height:46px;border-radius:50%;overflow:hidden;background:#0006;flex:none;display:block}
+.mb-cq .rec .ft{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:0}
+.mb-cq small{font-size:.8rem;line-height:1.2}
+.mb-cq small{min-width:0;overflow-wrap:anywhere}
+.mb-cq strong{font:600 clamp(.84rem,3.7vw,1.02rem) var(--cond)}
