@@ -144,3 +144,15 @@ body:has(#jg:not([hidden])) #av{top:auto;bottom:calc(148px + env(safe-area-inset
 .mb-cq small{font-size:.8rem;line-height:1.2}
 .mb-cq small{min-width:0;overflow-wrap:anywhere}
 .mb-cq strong{font:600 clamp(.84rem,3.7vw,1.02rem) var(--cond)}
+/* quadra e campo de botão */
+.mv-cx{border-radius:10px;overflow:hidden;margin:10px auto 6px;box-shadow:0 0 0 3px #5b3a1d,0 10px 26px #0008;line-height:0}
+.mv-cx canvas{width:100%;display:block}
+.mv-cx.fin{box-shadow:0 0 0 3px #e0a63a,0 0 40px #e0a63a55}
+.mv-bq{width:min(100%,calc((100dvh - 372px)*1.788))}.mv-fa{width:min(100%,calc((100dvh - 330px)*1.403))}
+.vivo:has(.mv-cx) .vg{display:none}
+.vivo:has(.mv-cx) .vj{height:92px;flex:none}
+.meio:has(.mv-cx){justify-content:flex-start}
+.mv-bt button{flex:1}
+@media(min-width:900px){.c-vivo .vivo:has(.mv-cx){max-width:1000px;padding:10px 16px}.c-vivo .vivo:has(.mv-cx) .vt{margin-bottom:8px}.c-vivo .vivo:has(.mv-cx) .vf{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px}.c-vivo .vivo:has(.mv-cx) .vf img{width:60px;height:60px;margin:0}.c-vivo .vivo:has(.mv-cx) .vp strong{font-size:4.200rem}.c-vivo .mv-bq{width:min(100%,calc((100dvh - 365px)*1.788))}.c-vivo:is(.ouro,.prata) .mv-bq{width:min(100%,calc((100dvh - 425px)*1.788))}.c-vivo .mv-fa{width:min(100%,calc((100dvh - 350px)*1.403))}}
+@media(max-height:700px){.vivo:has(.mv-cx) .vj{height:66px}}
+@media(max-height:620px){.vivo:has(.mv-cx){padding-block:8px}.vivo:has(.mv-cx) .vj{height:34px}.vivo:has(.mv-cx) .vt{margin-bottom:8px}}
