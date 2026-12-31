@@ -13,9 +13,11 @@ let chave="";if(!pub){const f=path.join(salvos,"chave.txt");try{chave=fs.readFil
 const local=q=>/^(::1|127\.|::ffff:127\.)/.test(q.socket.remoteAddress||"")&&/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(q.headers.host||""),dono=q=>!pub&&(local(q)||(q.headers.cookie||"").split(/;\s*/).includes("ddb="+chave));
 const js=(r,c,o)=>r.writeHead(c,{"content-type":"application/json","cache-control":"no-store"}).end(typeof o=="string"?o:JSON.stringify(o));
 const corpo=(q,r,max,f)=>{if(!/json/.test(q.headers["content-type"]||""))return js(r,415,{});const p=[];let n=0;q.on("data",b=>{n+=b.length;if(n>max){js(r,413,{});q.destroy()}else p.push(b)}).on("end",()=>{if(n>max)return;let g;try{g=JSON.parse(Buffer.concat(p).toString("utf8"))}catch{return js(r,400,{})}try{f(g,Buffer.concat(p))}catch(e){console.log("  Erro:",e.stack);if(!r.headersSent)js(r,500,{erro:"Deu ruim aqui no servidor."})}})};
+// antivírus e OneDrive seguram o arquivo por instantes: insiste um pouco antes de desistir
+const troca=(de,pra)=>{for(let i=0;;i++)try{return fs.renameSync(de,pra)}catch(e){if(i>15||!/EPERM|EBUSY|EACCES/.test(e.code))throw e;Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,80)}};
 const gravar=(q,r,m)=>corpo(q,r,12e6,(g,t)=>{const arq=arqDe(m);if(!g||!g.js||!g.ts||!g.salvo||(g.modo||"dono")!=({dono:"dono",tecnico:"tec",jogador:"jog"})[m.replace(/\d$/,"")])return js(r,400,{});fs.mkdirSync(salvos,{recursive:true});
  if(fs.existsSync(arq)){let v=null;try{v=JSON.parse(fs.readFileSync(arq,"utf8"))}catch{}if(v&&v.nid==g.nid&&v.salvo>g.salvo)return js(r,409,{});if(!v||v.nid!=g.nid)fs.copyFileSync(arq,path.join(salvos,`${MODOS[m]}-anterior-${Date.now()}.json`))}
- fs.writeFileSync(arq+".tmp",t);fs.renameSync(arq+".tmp",arq);js(r,200,{ok:1})});
+ fs.writeFileSync(arq+".tmp",t);troca(arq+".tmp",arq);js(r,200,{ok:1})});
 salas.usaPasta(path.join(salvos,"salas"));for(const s of["SIGINT","SIGTERM","SIGHUP"])process.on(s,()=>{salas.gravaTodas();process.exit()});
 const zip=new Map();// texto comprimido, pra abrir rápido no celular
 const manda=(q,r,f,b)=>{const e=path.extname(f),h={"content-type":tp[e]||"application/octet-stream","x-content-type-options":"nosniff","cache-control":/fotos/.test(f)?"max-age=604800":"no-cache"};if(/\.(js|css|html|json|svg)$/.test(e)&&/gzip/.test(q.headers["accept-encoding"]||"")){const k=f+b.length+fs.statSync(f).mtimeMs;let z=zip.get(k);if(!z)zip.set(k,z=zlib.gzipSync(b));h["content-encoding"]="gzip";b=z}r.writeHead(200,h).end(b)};
