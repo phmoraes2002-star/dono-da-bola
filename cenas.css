@@ -64,3 +64,16 @@
 @media(max-width:380px){.c-vivo .vf b{font-size:.92rem}.c-vivo .vp strong,.jv .vivo:has(.lanc,.mira,.alvos,.tats) .vp strong{font-size:2.1rem}}
 @media(max-width:520px){.c-vivo .vp{gap:4px}.c-vivo .vf{padding-inline:2px!important}.c-vivo .vf b{font-size:.84rem}.c-vivo .vp strong{font-size:2.2rem}.jv .vivo:has(.lanc,.mira,.alvos,.tats) .vp strong{font-size:2rem}}
 @media(min-width:760px){.jv .tats{column-gap:28px}}
+/* momento decisivo: o ginásio escurece e a luz fecha na jogada */
+.c-dec::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 70% 55% at 50% 62%,#0000 30%,#000c 100%);animation:abreV .8s ease-out both}.c-dec .vivo{position:relative;z-index:1}.c-dec .vr b{color:#ffd65a}.c-dec #vc{color:#ff7a6b;animation:pulsa .85s ease-in-out infinite}@keyframes pulsa{50%{transform:scale(1.14)}}.c-dec .vg,.c-dec .parc,.c-dec .cst{opacity:.25}.c-dec .meio .lnc{width:min(560px,100%)}.dec-f{font:600 1.2rem var(--cond)}.av-s{border-left:3px solid var(--time);padding:2px 0 2px 10px;margin:10px 0}.mom .j{align-items:center}
+@media(prefers-reduced-motion:reduce){.c-dec::before,.c-dec #vc{animation:none}}
+.vivo.rev :is(.vg,.cst){display:none}
+.c-dec .meio .lnc{width:min(560px,100%,72dvh)}@media(max-height:740px){.c-dec :is(.vg,.cst){display:none}}
+/* ---------- antes da liga */
+.bnd{width:21px;height:14px;border-radius:2px;vertical-align:-2px;box-shadow:0 0 0 1px #0005}.bnd.g{width:48px;height:32px;border-radius:4px;display:block}.nac{display:inline-flex;gap:6px;align-items:center}.b-nac{display:flex;gap:12px;align-items:center}
+.b-esc{width:64px;height:72px;flex:none}.b-esc.g{width:112px;height:126px}.b-f .b-esc{position:absolute;right:12px;top:12px;width:58px;height:66px}.b-pass{text-align:center;display:grid;gap:8px;justify-items:center;padding-block:22px}.b-pass .bt{width:100%}.b-jogo{text-align:center}.b-jogo>div:not(.bt){display:flex;justify-content:center;align-items:center;gap:18px;margin:10px 0}.b-jogo>div>b{font:700 1.4rem var(--cond)}
+.b-vivo .vf .b-esc{width:min(64px,14vw);height:min(72px,16vw)}.b-pr{text-align:center;padding:14px 0 4px}.b-pr p{display:flex;gap:10px;justify-content:center;margin-top:8px}.b-pr i{width:44px;height:44px;border-radius:8px;border:2px solid #fff5;display:grid;place-items:center;font:700 1.4rem var(--cond)}.b-pr .x1{background:#1f9d55;border-color:#1f9d55}.b-pr .x2{background:#ffc83d;border-color:#ffc83d;color:#221700}.b-pr .x0{background:#b3324a;border-color:#b3324a}
+@media(max-height:600px){.b-vivo .vf .b-esc{width:40px;height:45px}}
+.c-vivo .vt em{color:#fff}.b-eu{height:min(26dvh,210px);display:flex;justify-content:center;margin-bottom:8px}.b-eu>*{height:100%;width:auto;aspect-ratio:1;border-radius:12px}.b-vivo:has(.lnc,.mira) .b-eu{display:none}@media(max-height:600px){.b-eu{height:18dvh}}
+.b-f small{display:block}.b-vivo .vt em{white-space:nowrap}.b-vivo .vt button{white-space:nowrap}
+@media(max-height:740px){.vivo.rev .parc{display:none}.c-dec .vivo.rev .meio .lnc{width:min(560px,100%,54dvh)}.vivo.rev .meio .bt button{min-height:40px;padding-block:7px}.vivo.rev .dec-f{margin:2px 0}}

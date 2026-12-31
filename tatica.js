@@ -13,7 +13,7 @@ const mm=new WeakMap();X.time=t=>{const e=J.escala(t);let r=mm.get(e);if(!r)mm.s
 const M={homem:{equil:0,tres:0,gar:0,craque:0},zona:{equil:0,tres:2.2,gar:-2.4,craque:-.4},dobra:{equil:.9,tres:1.2,gar:.3,craque:-2.8},pressao:{equil:-.9,tres:-.7,gar:.9,craque:.2}};X.M=M;
 const enc=(q,a)=>a=="tres"?cl(q.tres*.45,-3,3):a=="gar"?cl((q.gar-1)*.5,-3,3):a=="craque"?cl((q.gap-9)*.22,-2.5,3):.3;X.encaixe=enc;
 // tática do computador: o que combina com o elenco, com um pouco de leitura do adversário
-X.cpu=(t,op)=>{const q=X.time(t),g=G(),c=g.tec[T(t).tec]?.o||80,s=t+op+g.rod+g.temp+(g.po?.r||0),a=Object.keys(X.ATQ).map(k=>[k,enc(q,k)+J.hr(s,k)*2]).sort((x,y)=>y[1]-x[1])[0][0];let d="homem";if(J.hr(s,"def")<(c-60)/50){const o=X.time(op),fo=Object.keys(X.ATQ).map(k=>[k,enc(o,k)]).sort((x,y)=>y[1]-x[1])[0][0];d=fo=="gar"?"zona":fo=="craque"?"dobra":fo=="tres"?"pressao":"homem"}return{a,d,r:J.hr(s,"rit")<.22?"lento":J.hr(s,"rit")>.76?"rapido":"normal"}};
+X.cpu=(t,op)=>{const q=X.time(t),g=G(),c=g.tec[T(t).tec]?.o||80,s=t+op+g.rod+g.temp+(g.po?.r||0),a=Object.keys(X.ATQ).map(k=>[k,enc(q,k)+J.hr(s,k)*2]).sort((x,y)=>y[1]-x[1])[0][0];let d="homem";if(J.hr(s,"def")<(c-60)/50){const o=X.time(op),fo=Object.keys(X.ATQ).map(k=>[k,enc(o,k)]).sort((x,y)=>y[1]-x[1])[0][0];d=fo=="gar"?"zona":fo=="craque"?"dobra":fo=="tres"?"pressao":"homem"}const z=globalThis.MOM?.cpu(t,op,k=>enc(q,k));return{a:z?.a||a,d:z?.d||d,r:J.hr(s,"rit")<.22?"lento":J.hr(s,"rit")>.76?"rapido":"normal"}};
 X.de=(t,op)=>{const g=G(),v=g.vivo;return v&&v.tt?.[t]||g.tat?.[t]||X.cpu(t,op)};
 X.saldo=(a,b)=>{const x=X.de(a,b),y=X.de(b,a),qa=X.time(a),qb=X.time(b),um=(p,q,m,o)=>enc(p,m.a)+M[o.d][m.a]*(o.d=="pressao"&&M.pressao[m.a]<0?cl(1+q.def*.12,.4,1.6):1)-q.def*.12;let r=um(qa,qb,x,y)-um(qb,qa,y,x);const rp=(x.r=="rapido")+(y.r=="rapido")-(x.r=="lento")-(y.r=="lento");r+=rp>0?cl((qa.banco-qb.banco)*.13*rp,-1.6,1.6):0;if(rp<0)r+=(J.forca(b)-J.forca(a))*.16*-rp;return cl(r,-7,7)};
 J.duelo=X.saldo;J.ritmo=(a,b)=>{const k={lento:-5,normal:0,rapido:5};return k[X.de(a,b).r]+k[X.de(b,a).r]};
@@ -32,7 +32,7 @@ X.decide=(id,k)=>{const v=G().vivo,c=X.chance(id,k),ok=J.R()<c,pts=ok?X.JOG[k][1
 // desempata com prorrogação automática e devolve o placar pra lançar no motor
 X.fecha=()=>{const v=G().vivo;let[a,b]=X.placar(v),ot=0;while(a==b){ot++;const m=(J.escala(v.casa).f-J.escala(v.fora).f)*.3+J.RN()*4,x=Math.max(3,Math.round(11+m/2)),y=Math.max(3,Math.round(11-m/2));a+=x;b+=y;v.qa[3]+=x;v.qb[3]+=y}v.fim=1;v.ot=ot;return{casa:v.casa,fora:v.fora,a,b,pt:v.pt}};
 // lança no motor o resultado da partida ao vivo e guarda os parciais de verdade
-X.lanca=()=>{const g=G(),v=g.vivo,pre=X.fecha();if(v.po)J.jogarPlayoffs(pre);else J.jogarRodada(pre);if(g.ult&&g.ult.casa==v.casa&&g.ult.fora==v.fora){g.ult.qa=v.qa.slice();g.ult.qb=v.qb.slice();g.ult.ot=v.ot}g.vivo=null;return{...g.ult}};
+X.lanca=()=>{const g=G(),v=g.vivo,pre=X.fecha();globalThis.MOM?.jogo(v);if(v.po)J.jogarPlayoffs(pre);else J.jogarRodada(pre);if(g.ult&&g.ult.casa==v.casa&&g.ult.fora==v.fora){g.ult.qa=v.qa.slice();g.ult.qb=v.qb.slice();g.ult.ot=v.ot}g.vivo=null;return{...g.ult}};
 // próximo jogo do time t: na temporada ou no playoff
 X.proximo=t=>{const g=G();if(g.fase=="temp"){const p=J.proxima()?.find(p=>p.includes(t));return p?{casa:p[0],fora:p[1],po:0}:null}if(g.fase=="playoffs"){const s=g.po.s.find(s=>(s.a==t||s.b==t)&&s.va<4&&s.vb<4);if(!s)return null;const n=s.va+s.vb,cs=[0,1,4,6].includes(n);return{casa:cs?s.a:s.b,fora:cs?s.b:s.a,po:1,n:n+1,s}}return null};
 })();
