@@ -11,7 +11,7 @@ M.assuntos=()=>{const g=G(),o=[];if(!g?.meu)return o;const t=J.T(g.meu),c=N.cena
  if(g.col&&!g.col.fim){const q=globalThis.REDE.quem?.(g.col.v);o.push({a:"coletiva",v:"",img:`<span class="bola bmic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15a3.500 3.500 0 0 0 3.500-3.500v-5a3.500 3.500 0 0 0-7 0v5A3.500 3.500 0 0 0 12 15ZM5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></span>`,t:"Coletiva de imprensa",d:e(g.col.p),pz:g.fase=="temp"?jogos(Math.max(0,8-(g.rod-g.col.rod))):""})}
  for(const x of g.conv.filter(x=>!x.fim)){const p=J.P(x.pid);if(!p)continue;const of=x.tipo=="oferta";o.push({a:"conv",v:x.id,img:of?bola(`<img class="ft" src="fotos/L_${x.time}.svg" alt="">`,"lg"):rosto(p),t:of?`Proposta do ${e(U().nomeT(x.time))}`:e(p.n),d:e(x.log.at(-1)[1])})}
  const av=(t,d,aba,sub,img)=>o.push({a:"vaiPra",v:aba+"|"+(sub||""),img:`<span class="bola avs" aria-hidden="true">!</span>`,t,d});
- if(g.fase=="temp"&&J.PRAZO-g.rod>0&&J.PRAZO-g.rod<=5)av("A janela de trocas está fechando",`${J.PRAZO-g.rod==1?"Último jogo":`Faltam ${J.PRAZO-g.rod} jogos`} pra negociar com outros times.`,"mercado","buscar");
+ const pz=globalThis.PRZ?.aviso();if(pz&&pz.q!="hoje"&&(pz.q=="fim"||g.rod%4<2))av(pz.t,pz.d,"mercado","buscar");
  if(t.caixa<0)av("O caixa está no vermelho","Dois anos seguidos assim e a liga toma o time.","clube");
  if(g.fase=="livre"&&J.elenco(g.meu).length>J.MAXEL)av("Elenco cheio demais",`Você tem ${J.elenco(g.meu).length} jogadores e o limite é ${J.MAXEL}.`,"elenco");
  if(!t.pat)av("Camisa sem patrocínio","Tem empresa esperando a sua escolha.","clube");
