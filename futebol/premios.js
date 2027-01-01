@@ -11,13 +11,13 @@ const PL={mvp:16,ouro:14,pfa:13,fwa:12,gal:8,art:12,zar:6,ast:8,gol:12,rev:8,xi:
 PR.info=x=>x.l?PR.L[x.l]?.[x.k]||["Prêmio",""]:PR.N[x.k]||["Prêmio",""];PR.nome=x=>PR.info(x)[0];PR.peso=x=>x.l?PL[x.k]||8:PR.N[x.k]?.[2]||8;
 // ---------- números da temporada, separados por torneio (save antigo no meio do ano cai nos totais)
 const Lg=p=>p.tl||p.tot.map(v=>v*.78),Ct=p=>p.tc||[0,0,0,0,0,0],md=v=>v[0]?v[3]/v[0]:0,sul=t=>T(t)?.pais=="bra";
-const conts=t=>["cl","li","el","sa"].find(k=>G().cont?.[k]?.ts?.includes(t));
-const PT={cl:16,li:7,el:6,sa:2.5,mun:8,ic:3,sue:1.5,rec:.7},PLG={eng:9,esp:8.5,ita:7.5,ger:7,fra:5.5,bra:3.5},titW=(k,t)=>PT[k]??(/1$/.test(k)?PLG[k.slice(0,3)]||4:/2$/.test(k)?0:k.startsWith("copa")?k=="copabra"?1.2:2:.5);
+const conts=t=>["cl","li","el","sa","co"].find(k=>G().cont?.[k]?.ts?.includes(t));
+const PT={cl:16,li:7,el:6,sa:2.5,co:3,mun:8,ic:3,sue:1.5,rec:.7},PLG={eng:9,esp:8.5,ita:7.5,ger:7,fra:5.5,bra:3.5},titW=(k,t)=>PT[k]??(/1$/.test(k)?PLG[k.slice(0,3)]||4:/2$/.test(k)?0:k.startsWith("copa")?k=="copabra"?1.2:2:.5);
 const tits=t=>G().camp.filter(c=>c.ano==G().ano&&c.t==t).reduce((a,c)=>a+titW(c.k),0);
 // peso da liga sai da força dos clubes hoje: se a liga do Brasil ficar forte na sua carreira, o voto acompanha
 PR.pesoLigas=()=>{const o={};for(const p in D.paises){const l=Object.keys(G().ts).filter(t=>T(t).pais==p&&T(t).div==1).map(t=>J.forca(t)).sort((a,b)=>b-a).slice(0,10);o[p]=l.reduce((a,x)=>a+x,0)/Math.max(1,l.length)}const m=Math.max(...Object.values(o));for(const p in o)o[p]=cl(1-(m-o[p])*.045,.45,1);return o};
 // quanto a temporada vale na cabeça de quem vota
-PR.forcaVoto=(p,LF,bonus=0)=>{const lf=LF[T(p.t).pais]||.6,l=Lg(p),c=Ct(p),k=conts(p.t),cf={cl:1.15,li:.55,el:.65,sa:.3}[k]||.3,rg=Math.max(0,p.tot[1]-l[1]-c[1]),n=p.tot[0],papel=cl(n/36,.2,1);
+PR.forcaVoto=(p,LF,bonus=0)=>{const lf=LF[T(p.t).pais]||.6,l=Lg(p),c=Ct(p),k=conts(p.t),cf={cl:1.15,li:.55,el:.65,sa:.3,co:.4}[k]||.3,rg=Math.max(0,p.tot[1]-l[1]-c[1]),n=p.tot[0],papel=cl(n/36,.2,1);
  let s=(md(p.tot)-6.6)*30*lf+(l[1]*.5+l[2]*.32)*lf+(c[1]*.9+c[2]*.55)*cf+rg*.25*lf+tits(p.t)*papel*.95+(p.o-82)*1.1;if(p.pos=="GOL")s+=p.tot[5]*.45*lf-5;else if(DEF.includes(p.pos))s+=4;if(p.eu)s+=((G().eu?.fama||0)-50)*.05+bonus;return s};
 const nomeDe=p=>({id:p.id,n:p.n,t:p.t});
 const numeros=(p,v=p.tot)=>p.pos=="GOL"?`${v[0]} jogos, ${Math.round(v[5])} sem levar gol`:`${Math.round(v[1])} gols e ${Math.round(v[2])} assistências em ${Math.round(v[0])} jogos`;
