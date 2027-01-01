@@ -83,8 +83,10 @@ BT.monta=(el,o)=>{const cv=document.createElement("canvas"),w=document.createEle
  for(const p of ps){[p.x,p.y]=casaDe(p)}
  // ---------- cartazes por cima da mesa
  const placa=(h,c,ms)=>{w.querySelector(".mb-pl")?.remove();const d=document.createElement("div");d.className="mb-pl "+c;d.innerHTML=h;d.style.setProperty("--v",1/Math.min(2.500,BT.vel));w.append(d);return espera(ms).then(()=>d.remove())};
- const foto=p=>p?.id!=null&&o.foto&&J.P(p.id)?`<span class="mb-ft">${o.foto(J.P(p.id))}</span>`:"";
+ const foto=p=>{try{return p?.id!=null&&o.foto&&J.P(p.id)?`<span class="mb-ft">${o.foto(J.P(p.id))}</span>`:""}catch(e){console.error(e);return""}};
  const tw=c=>c?o.casa:o.fora,kw=c=>c?o.ka:o.kb;
+ // qualquer erro no meio de um lance devolve todo mundo pro jogo, em vez de deixar o time preso na comemoração
+ const firme=(f,sai)=>async(x,y)=>{try{return await f(x,y)}catch(e){console.error(e);w.querySelector(".mb-pl")?.remove();juiz.pr=0;sai?.(x,y);if(!par)try{await saida(1-(x?.c??0))}catch{}segue()}};
  const M={el:w,vivo:()=>vivo,para(){vivo=false},ps,
   comeca(c=1){requestAnimationFrame(quadro);if(!par)(async()=>{await saida(c);rola()})();else b.d=null},
   // ---- gol: jogada, rede, cartaz e comemoração. aoEntrar roda quando a bola cruza a linha
@@ -99,7 +101,7 @@ BT.monta=(el,o)=>{const cv=document.createElement("canvas"),w=document.createEle
    const cena=(async()=>{await espera(700);for(let i=0;i<11;i++){for(const c of[1,0]){const p=T(c)[i];if(!p)continue;p.fx=[C/2+(c?-1:1)*(8+i*3.900),L*.8];p.pr=2.300;p.y=Math.min(p.y,L+4)}await espera(150)}luzA=.45;if(f>1)BT.fogos({cores:[o.cf[2],"#ffffff",UN.cor(o.ka),UN.cor(o.kb)],dur:2600,n:f*2});await espera(f>1?2600:1700);luzA=1;V.buzina();await espera(500)})();await Promise.race([cena,fim]);BT._pula=null;d.remove();luzA=1;for(const p of cr){p.fx=null}},
   // ---- pênaltis: seq = [[lado, entrou], ...]
   async penaltis(seq,aoBater){if(par){for(const s of seq)aoBater(s);return}await pausa();const g=C-11,cob={1:0,0:0};for(const p of ps){p.fx=[p.c?C/2-3-(p.num%5)*1.500:C/2+3+(p.num%5)*1.500,18+(ps.indexOf(p)%11)*3.4];p.pr=2.2}b.d=null;b.v=null;await espera(900);for(const[c,ok]of seq){const l=T(c).filter(p=>p.q!="GOL").sort((a,z)=>z.bx-a.bx),p=l[cob[c]++%l.length],gl=gk(1-c);for(const h of[gk(0),gk(1)])if(h&&h!=gl)h.fx=[C-2,L-4];if(gl){gl.fx=[C-1.2,34];gl.pr=3.200}foco=p;b.d=null;b.x=g;b.y=34;p.fx=[g-7,36];p.pr=3;await espera(780);const s=R()<.5?-1:1,v=34+s*(1.500+R()*1.6);p.fx=[g-1.8,34.5];await espera(330);if(gl){gl.fx=[C-1.3,ok?34-s*3:v];gl.pr=4}if(ok){await chuta(C+1.9,v,300,.8);rede[1]=1;treme=.6}else if(R()<.7)await chuta(C-1.7,v,330,.6);else await chuta(C+4,34+s*(6+R()*3),380,2.500);aoBater([c,ok]);V.torcida(1.2,ok?.09:.05);await espera(620);p.fx=[p.c?C/2-4:C/2+4,30];}foco=null}};
- return M};
+ {const g=M.gol;M.gol=(x,entrou)=>{let ja=0;const e=()=>{if(!ja){ja=1;entrou?.()}};return firme(g,()=>e())(x,e)}}M.chance=firme(M.chance);M.cartao=firme(M.cartao);return M};
 // ---------- sequência de pênaltis que dá exatamente o placar final
 BT.serie=(a,b)=>{for(let t=0;t<30000;t++){const s=[];let x=0,y=0,n=0,m=0;for(let i=0;i<40;i++){const c=i%2?0:1,ok=R()<.74?1:0;s.push([c,ok]);if(c){n++;x+=ok}else{m++;y+=ok}if(x>a||y>b)break;const ra=Math.max(0,5-n),rb=Math.max(0,5-m);if(n>=5&&m>=5?n==m&&x!=y:x>y+rb||y>x+ra){if(x==a&&y==b)return s;break}}}return null};
 // ---------- fogos: um canvas por cima da tela toda
@@ -127,6 +129,6 @@ BT.trecho=(o,fim)=>{const a0=idT(o.casa),b0=idT(o.fora),[ka,kb]=globalThis.UNIF.
   const mc=Math.random()<.55?o.m0+4+Math.floor(Math.random()*Math.max(1,o.m1-o.m0-8)):-1;let ult=o.m0;await dorme(700/BT.vel);
   for(let m=o.m0+1;m<=o.m1&&!acabou&&mesa.vivo();m++){o.rel(m);const gs=o.gs.filter(g=>g.m==m||m==o.m1&&g.m>m);for(const g of gs){const c=g.c?1:0,n=nomeDe(g.p);await mesa.gol({c,p:g.p??null,q:g.q??null,min:g.m,a:a+c,z:b+1-c,meu:g.meu},()=>{if(acabou)return;c?a++:b++;o.placar(a,b);V.torcida(g.meu?3:1,g.meu?.12:.04);poe(`${g.m}' GOL ${n?`de ${n}!`:`do ${o.nome(c?o.casa:o.fora)}!`}`,"pt "+(g.meu?"cs":"fo"))});if(acabou)return}
    if(!gs.length&&m==mc){const c=Math.random()<.5?1:0,k=um(BT.saidas),p=BT.quem(c?o.ta:o.tb,o.eu?[o.eu]:[]);poe(`${m}' ${BT.frase(k,nomeDe(p),o.nome(c?o.casa:o.fora))}`,"nr");await mesa.chance({c,p,k});ult=m}else if(!gs.length&&m-ult>=9&&m<o.m1-1&&o.fala){ult=m;poe(`${m}' ${o.fala(m,a,b)}`,"nr")}
-   await dorme(150/BT.vel)}if(acabou)return;await dorme(350/BT.vel);acaba()})()};
+   await dorme(150/BT.vel)}if(acabou)return;await dorme(350/BT.vel);acaba()})().catch(e=>{console.error(e);acaba()})};
 document.addEventListener("click",e=>{if(e.target.closest?.('[data-a="mbFim"]'))BT._fim?.()});
 })();

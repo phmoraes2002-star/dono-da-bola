@@ -95,6 +95,9 @@ CT.opcoes=()=>{const g=G(),t=tc().t,k=g.temp+"|"+g.draft.i;if(tc().dl?.k==k)retu
 CT.POR=["O gerente quer esse","É onde o time mais precisa","Daqui a três anos, quem sabe","Joga já na estreia"];
 CT.escolhe=id=>{const g=G(),c=tc(),x=g.classe.find(y=>y.id==id);if(!x)return null;const n=g.draft.i+1;J.draftFaz(x,c.t);(c.novos??=[]).push({n,nome:x.n,pos:x.pos,fac:x.fac,o:x.o,pt:x.pt});c.torc=cl(c.torc+1,0,100);CT.draft();return x};
 CT.pulaDraft=()=>{tc().dftA=1;CT.draft()};
+// carreira rápida: o auxiliar toca os jogos e você vê a temporada pronta
+const tudo=(ate,f)=>{let n=0;while(!ate()&&n++<400)f()},foco0=()=>{const c=tc();return c.vest<50?"conversa":["ataque","defesa","fisico","video"][Math.floor(R()*4)]};
+CT.rapida=()=>{const c=tc();if(G().fase=="livre"){const er=CT.comeca();if(er)return er}tudo(()=>!c.t||c.fimAno,()=>{if(c.jg){CT.auto();CT.segue()}else if(CT.temJogo())CT.prepara();else CT.bloco(foco0())});return""};
 CT.virar=()=>{const g=G(),c=tc();if(g.fase!="draft")return;const dem=c.t&&c.dem,ant=c.t,o0=me().o;c.dftA=1;CT.draft();J.virarAno();c.dft=0;c.dftA=0;c.dl=null;c.dem=0;me().o=o0;c.id++;c.anos=Math.max(0,(c.anos||1)-1);c.fimAno=0;c.poupa=c.poupa.filter(i=>J.P(i)?.t==c.t);c.fixa=c.fixa.filter(i=>J.P(i)?.t==c.t);c.pedidos=0;c.lst=null;c.tr={a:0,d:0};c.vest=cl(c.vest*.7+17,0,100);if(dem){VT()?.ano();CT.demite();return{dem:1,t:ant}}
  c.conf=cl(c.conf*.6+24,0,100);c.meta=metaDe(c.t);if(c.anos<=0){c.anos=3;me().sal=+Math.max(me().sal*1.15,oferta(c.t).sal).toFixed(1);c.renovou=1}else c.renovou=0;const l=convites(3).filter(o=>J.ranking(o.t)<J.ranking(c.t)-5);c.ofs=l.length&&R()<.3+c.rep*.006?l:null;c.verao=1;VT()?.ano();return{t:c.t}};
 // sem time no meio do ano: espera aparecer coisa melhor

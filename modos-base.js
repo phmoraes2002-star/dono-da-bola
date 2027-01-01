@@ -3,8 +3,8 @@
 const lum=h=>{const c=parseInt(h.slice(1),16);return(c>>16)*.3+(c>>8&255)*.59+(c&255)*.11},cor={},cor2={};D.times.forEach(t=>{cor[t.id]=lum(t.cor)<28?"#56637a":t.cor;cor2[t.id]=t.cor2});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]),nf=(v,d=1)=>v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}),mi=v=>`${v<0?"-":""}US$ ${nf(Math.abs(v),Math.abs(v)>=100?0:1)} mi`;
 const ini=n=>n.split(" ").filter(x=>!/^d[aeo]s?$/.test(x)).map(x=>x[0]).slice(0,2).join(""),img=(src,n)=>`<img class="ft" src="${src}" alt="" loading="lazy" data-i="${esc(ini(n))}">`;
-const eu=p=>{const e=J.G()?.eu;return V.rosto("EU",p.t&&cor[p.t]||"#4a5875",p.t&&cor2[p.t]||"#ffffff",e?.cara)};
-const foto=p=>{if(p.f)return img(`fotos/${p.id}.png`,p.n);const c=p.t&&cor[p.t]||"#4a5875";return`<span class="ft ds">${p.id=="EU"?eu(p):p.id!="x"?V.rosto(p.id,c,p.t&&cor2[p.t]||"#ffffff"):V.silhueta(c)}</span>`};
+const eu=p=>{const e=J.G()?.eu;return V.rosto("EU",p.t&&cor[p.t]||"#4a5875",V.vt(p.t,p.t&&cor2[p.t]),e?.cara)};
+const foto=p=>{if(p.f)return img(`fotos/${p.id}.png`,p.n);const c=p.t&&cor[p.t]||"#4a5875";return`<span class="ft ds">${p.id=="EU"?eu(p):p.id!="x"?V.rosto(p.id,c,V.vt(p.t,p.t&&cor2[p.t])):V.silhueta(c)}</span>`};
 document.addEventListener("error",e=>{const i=e.target;if(i.tagName=="IMG"&&i.dataset.i){const s=document.createElement("span");s.className="ft";s.textContent=i.dataset.i;i.replaceWith(s)}},true);
 const logo=t=>`<img src="fotos/L_${t}.svg" alt="">`,nomeT=t=>t=="FA"?"Livre":D.times.find(x=>x.id==t).nome,ov=o=>`<span class="ov ${o>=88?"o9":o>=80?"o8":o>=72?"o7":"o6"}">${o}</span>`,sobre=J.sobre;
 const pin=t=>`style="--cor:${cor[t]};--cor2:${cor2[t]};--tx:${lum(cor[t])>150?"#141414":"#fff"}"`,viva=c=>{let k=c;for(let i=0;i<9&&lum(k)<92;i++){const n=parseInt(k.slice(1),16),u=x=>Math.round(x+(255-x)*.14).toString(16).padStart(2,"0");k="#"+u(n>>16)+u(n>>8&255)+u(n&255)}return k};
