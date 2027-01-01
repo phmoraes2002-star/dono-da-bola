@@ -35,7 +35,7 @@ MO.ops=v=>{const d=MO.dif(v);return d>0?MO.DEFE:d==-3?MO.ATQ3:MO.ATQ};
 MO.chance=(v,o)=>{const d=MO.dif(v),op=v.meu==v.casa?v.fora:v.casa;return cl(globalThis.CAR.jog.chance(o,op)+(d==3?.14:0)-.04,.08,.86)};
 const soma=(v,meu,id,n)=>{if(!n)return;const l=(meu==(v.meu==v.casa))?v.qa:v.qb;l[l.length-1]+=n;(v.pt??={})[id]=(v.pt[id]||0)+n};
 // q = qualidade do toque, como em E.lance. Mexe direto no placar: não sobra tempo pra mais nada
-MO.joga=(o,q)=>{const g=G(),v=g.vivo,E=globalThis.CAR.jog,c=MO.chance(v,o),ok=q==null?J.R()<c:q==2?true:q==1?J.R()<cl(c+E.niv().bom,.25,.92):J.R()<c*.18,d=MO.dif(v),antes=X.placar(v),op=v.meu==v.casa?v.fora:v.casa;let ele=0;
+MO.joga=(o,q)=>{const g=G(),v=g.vivo,E=globalThis.CAR.jog,c=MO.chance(v,o),ok=q==null?J.R()<c:q==2?J.R()<E.perf(c):q==1?J.R()<cl(c+E.niv().bom,.25,.92):J.R()<c*.18,d=MO.dif(v),antes=X.placar(v),op=v.meu==v.casa?v.fora:v.casa;let ele=0;
  if(o[5]){if(!ok){ele=d==3?3:2;soma(v,false,X.time(op).craque.id,ele)}else v.df=(v.df||0)+1}
  else if(ok){if(o[4]){const p=J.escala(v.meu).tit.map(x=>P(x[0])).filter(p=>!p.eu).sort((a,b)=>X.perfil(b)[o[2]==3?"tres":"gar"]-X.perfil(a)[o[2]==3?"tres":"gar"])[0];soma(v,true,p.id,o[2]);v.am++}else{soma(v,true,"EU",o[2]);v.pm+=o[2]}}
  v.ac+=ok?1:0;v.i++;v.dc={ok:ok?1:0,def:o[5]?1:0};const f=MO.dif(v),r={ok,def:o[5]?1:0,passe:o[4]?1:0,pts:o[2],ele,d0:d,d1:f,perf:q==2&&ok?1:0,o:o[0]};

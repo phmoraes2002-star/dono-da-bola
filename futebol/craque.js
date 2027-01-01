@@ -9,7 +9,9 @@ CQ.POS=["GOL","ZAG","LD","LE","VOL","MC","MEI","PE","PD","ATA"];CQ.POSN={GOL:"go
 CQ.peso=(p,k)=>PESO[p][AK.indexOf(k)];const nota=(at,pos)=>AK.reduce((a,k,i)=>a+at[k]*PESO[pos][i],0);CQ.nota=nota;
 CQ.ARQ={completo:["Completo","Bom em tudo, sem ponto fraco.",{}],matador:["Matador","Uma chance basta.",{chute:6,cabeca:2,marc:-4,passe:-3}],magico:["Mágico","Drible e passe que ninguém viu.",{drible:5,passe:4,fisico:-5,cabeca:-3}],veloz:["Foguete","Ganha de qualquer um na corrida.",{vel:7,fisico:-2,cabeca:-2}],guerreiro:["Guerreiro","Dividida é com você.",{fisico:5,marc:5,drible:-4}]};
 CQ.ARQG={completo:["Completo","Bom em tudo, sem ponto fraco.",{}],gato:["Gato","Chega em bola que já era gol.",{chute:6,vel:4,cabeca:-4,passe:-3}],paredao:["Paredão","A área é sua. O escanteio também.",{cabeca:6,fisico:5,vel:-4,drible:-3}],pes:["Goleiro-linha","Sai jogando e lança no peito do atacante.",{passe:7,drible:6,chute:-3,cabeca:-2}],gelado:["Gelado","Pênalti? Que pênalti?",{mente:7,marc:4,vel:-3}]};CQ.arqs=p=>p=="GOL"?CQ.ARQG:CQ.ARQ;
-CQ.NIV=[{n:"Leve",d:"Área verde larga e evolução rápida.",ch:-.03,bar:1.15,bom:.24,cr:1.1},{n:"Normal",d:"Na medida.",ch:0,bar:1,bom:.16,cr:1},{n:"Difícil",d:"Pouca margem.",ch:.04,bar:.8,bom:.09,cr:.88}];const niv=()=>CQ.NIV[e_().niv??1];CQ.niv=niv;
+CQ.NIV=[{n:"Leve",d:"Área verde larga e evolução rápida.",ch:-.03,bar:1.15,bom:.24,cr:1.1},{n:"Normal",d:"Na medida.",ch:0,bar:1,bom:.16,cr:1},{n:"Difícil",d:"Pouca margem.",ch:.04,bar:.8,bom:.09,cr:.88}];
+// régua nova (e.rg): acerto perfeito ajuda muito, mas não garante, e cada gol no mesmo jogo aperta a marcação. Carreira antiga escolhe em Evolução
+CQ.NIV2=[{ch:.02,bar:1,bom:.15,pf:.38,mk:.03,cr:1.1},{ch:.06,bar:.84,bom:.1,pf:.28,mk:.05,cr:1},{ch:.11,bar:.68,bom:.05,pf:.2,mk:.07,cr:.88}];const niv=()=>{const e=e_(),i=e.niv??1;return e.rg?{...CQ.NIV[i],...CQ.NIV2[i]}:CQ.NIV[i]};CQ.niv=niv;
 // ---------- países e base
 const CEE=["Espanha","Itália","Alemanha","França","Portugal","Holanda","Bélgica","Croácia","Polônia","Áustria","Dinamarca","Suécia","Irlanda","Grécia"];
 CQ.PNOME={bra:"Brasil",eng:"Inglaterra",esp:"Espanha",ita:"Itália",ger:"Alemanha",fra:"França"};
@@ -23,7 +25,7 @@ fra:{teste:"A detecção",onde:"Metade da França acha que é o próximo craque.
 CQ.idadeIni=(nac,pa)=>nac==CQ.PNOME[pa]||pa!="eng"&&pa!="bra"&&CEE.includes(nac)?16:18;
 CQ.regraFifa=(nac,pa)=>CQ.idadeIni(nac,pa)==16?nac==CQ.PNOME[pa]?"Você começa aos 16 anos.":"Você começa aos 16: dentro da União Europeia, a transferência é liberada nessa idade.":"Você começa aos 18: a regra não deixa menor de idade trocar de país pra jogar.";
 CQ.nova=(o,semente)=>{const g=J.novo(o.nome,"livre",semente);g.modo="jog";g.nid="jog"+g.nid;const at={},teto={},arq=CQ.arqs(o.pos)[o.arq]||CQ.ARQ.completo,id=CQ.idadeIni(o.nac,o.pais);AK.forEach((k,i)=>{const pe=PESO[o.pos][i],b=arq[2][k]||0;at[k]=Math.round(cl(51+pe*48+b+RN()*1.6+(id-16)*2.4,30,80));teto[k]=Math.round(cl(76+pe*62+b*.8+RN()*3,60,98))});
- g.eu={nome:o.nome||"Craque",pos:o.pos,num:o.num||"10",nac:o.nac,pais:o.pais,pe:o.pe||"d",cara:o.cara,arq:o.arq,at,teto,niv:o.niv??1,id,fase:"teste",ener:90,conf:50,vest:60,fama:5,din:0,hist:[],hb:[],mem:{},mom:[],tacas:[],sel:{j:0,g:0,hist:[]},t0:{i:0,res:[],pts:0},stat:{j:0,g:0,a:0}};g.eu.t0.lan=lances(3);return g};
+ g.eu={nome:o.nome||"Craque",pos:o.pos,num:o.num||"10",nac:o.nac,pais:o.pais,pe:o.pe||"d",cara:o.cara,arq:o.arq,at,teto,niv:o.niv??1,rg:1,id,fase:"teste",ener:90,conf:50,vest:60,fama:5,din:0,hist:[],hb:[],mem:{},mom:[],tacas:[],sel:{j:0,g:0,hist:[]},t0:{i:0,res:[],pts:0},stat:{j:0,g:0,a:0}};g.eu.t0.lan=lances(3);return g};
 // com o cansaço desligado, o corpo está sempre inteiro
 CQ.en=()=>J.es("can",1)?e_().ener:95;
 CQ.cresce=(k,v)=>{const e=e_(),i=e.id,m=cl((e.teto[k]-e.at[k])/15,.04,1.2)*(i<=20?1.25:i<=24?1:i<=28?.6:.3);const d=v>0?v*m*niv().cr*(J.es("evo",0)?1.4:1)*.74*(1+(VD()?.cresce()||0)):v;e.at[k]=cl(e.at[k]+d,25,99);return d};
@@ -54,10 +56,10 @@ const AF="ATA PE PD MEI MC",TR="ZAG LD LE VOL",L=CQ.L=[
 ["Recuaram mal. O atacante vem correndo em cima de você.","GOL",[["Dar uma caneta nele",["drible","mente"],"c",-.06],["Chutão pra longe",["passe","fisico"],"c",.14],["Achar o lateral livre",["passe","drible"],"c",.04]]]];
 function lances(n){const p=e_()?.pos||G().eu.pos,ok=L.map((l,i)=>i).filter(i=>L[i][1].split(" ").includes(p)),at=ok.filter(i=>L[i][2].some(o=>o[2]!="d")),o=ok.slice().sort(()=>R()-.5).slice(0,n);if(at.length&&!o.some(i=>at.includes(i)))o[0]=um(at);while(o.length<n)o.push(um(ok));return o}CQ.lances=lances;
 const BC={g:.33,a:.37,c:.62,d:.56};
-CQ.chance=(o,fo)=>{const e=e_(),a=e.at,v=a[o[1][0]]*.68+a[o[1][1]]*.32,j=e.jg;return cl(BC[o[2]]+o[3]+(v-(fo??j?.fo??70))*.011+(CQ.en()-60)*.0014-niv().ch+(j?mAj(o):0)+(VD()?.lance()||0),.05,o[2]=="g"||o[2]=="a"?.74:.9)};
+CQ.chance=(o,fo)=>{const e=e_(),a=e.at,v=a[o[1][0]]*.68+a[o[1][1]]*.32,j=e.jg;return cl(BC[o[2]]+o[3]+(v-(fo??j?.fo??70))*.011+(CQ.en()-60)*.0014-niv().ch-(j&&o[2]=="g"?j.meu*(niv().mk||0):0)+(j?mAj(o):0)+(VD()?.lance()||0),.05,o[2]=="g"||o[2]=="a"?.74:.9)};
 CQ.cor=(o,c)=>{const[a,b]=o[2]=="g"||o[2]=="a"?[.42,.28]:[.66,.5];return c>=a?["Boa","ok"]:c>=b?["Média","am"]:["Difícil","no"]};
 // q: null = sorteio; 2 = perfeito, 1 = no verde, 0 = fora
-const sai=(c,q)=>q==null?R()<c:q==2?true:q==1?R()<cl(c+niv().bom,.2,.93):R()<c*.2;
+const sai=(c,q)=>q==null?R()<c:q==2?niv().pf==null||R()<cl(c+niv().pf,.3,.93):q==1?R()<cl(c+niv().bom,.2,.93):R()<c*.2;
 CQ.tenta=(o,q,fo)=>{const ok=sai(CQ.chance(o,fo),q);return{ok,tp:o[2],perf:q==2&&ok?1:0,o:o[0],cat:o[1][0]}};
 // ---------- rival que lembra: cada clube guarda por onde você machucou ele nesta temporada
 CQ.CAT={chute:"o seu chute",cabeca:"a bola aérea",drible:"o seu drible",vel:"a sua corrida",passe:"o seu passe"};

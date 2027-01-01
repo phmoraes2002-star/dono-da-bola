@@ -13,7 +13,7 @@ const forca=t=>t[2],time=()=>b_().t;BA.via=()=>BA.VIA[b_().via];BA.MAXID=22;
 // quando o jogador escolhe universidade, a idade de chegada é 18; um ano depois já pode ir pro Draft
 BA.comeca=(via,nac)=>{const e=e_();e.nac=nac||"Brasil";e.orig={eua:"duke",br:"franca",eur:"madri"}[via];e.b={via,et:"teste",id:18,ano:1,i:0,pts:0,res:[],t:null,hist:[],conf:50,min:12,lan:E.lances(3).filter(i=>!E.L[i][1].every(o=>o[5]))};while(e.b.lan.length<3){const i=Math.floor(R()*E.L.length);if(!e.b.lan.includes(i))e.b.lan.push(i)}};
 BA.chance=(o,f=76)=>{const e=e_(),nv=E.niv(),a=e.at;return cl(.53+o[3]+((a[o[1][0]]*.68+a[o[1][1]]*.32)-70)*.0105-(f-76)*.005+(e.ener-60)*.0015-nv.ch,.1,.88)};
-BA.tenta=(o,q,f)=>{const c=BA.chance(o,f),ok=q==null?R()<c:q==2?true:q==1?R()<cl(c+E.niv().bom,.25,.92):R()<c*.18;return{ok,q,pts:o[2],def:o[5]?1:0,passe:o[4]?1:0,perf:q==2&&ok?1:0}};
+BA.tenta=(o,q,f)=>{const c=BA.chance(o,f),ok=q==null?R()<c:q==2?R()<E.perf(c):q==1?R()<cl(c+E.niv().bom,.25,.92):R()<c*.18;return{ok,q,pts:o[2],def:o[5]?1:0,passe:o[4]?1:0,perf:q==2&&ok?1:0}};
 // ---- teste: três lances na frente de quem escolhe
 BA.testa=r=>{const b=b_();b.pts+=r.ok?r.perf?3:2:0;b.res.push(r.ok?r.perf?2:1:0);b.i++;if(b.i>=3)cai()};
 // a nota do teste escolhe a faixa de time; dentro da faixa, é quem precisava de você

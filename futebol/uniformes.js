@@ -29,7 +29,7 @@ const acab=k=>{const d=k.d||{},a=k.c[0],b=k.c[1]||a,junto=dist(a,b)<60;return{g:
 const tinta=(k,l)=>l.map(([d,i])=>`<path d="${d}" fill="${tom(k,i)}"/>`).join("");
 const corpoDe=k=>tinta(k,pintura(k,1).slice(1));
 // pano da manga: a cor própria, as listras acompanhando o braço, ou a cor do corpo
-const mangaDe=(k,q)=>q.m?["",q.m]:[LISTRA.has(k.p)||DEIT.has(k.p)?tinta(k,pintura(k).slice(1)):"",k.c[0]];
+const mangaDe=(k,q)=>k.d?.n?[tinta(k,k.d.n),q.m||k.c[0]]:q.m?["",q.m]:[LISTRA.has(k.p)||DEIT.has(k.p)?tinta(k,pintura(k).slice(1)):"",k.c[0]];
 const espelho=(s,w,s2=s)=>s+`<g transform="translate(${w} 0) scale(-1 1)">${s2}</g>`;
 const TOR="M11 113C12 97 23 91 35 86.500Q42 84 46 80H74Q78 84 85 86.500C97 91 108 97 109 113Z",MB="M5 78H37.500C31 88 30 99 31.500 114H5Z";
 const duas=(mg,c,w)=>Array.isArray(c)?espelho(mg(c[0]),w,mg(c[1])):espelho(mg(c),w);
@@ -49,7 +49,8 @@ UN.camisa=(k,num=10,c="")=>{const id="un"+n++,q=acab(k),cn=UN.num(k),bo=lum(cn)>
   v:`<path d="M35 7.700L50 26 65 7.700 62 6Q50 9 38 6Z" fill="${g}"/><path d="M38.500 7L50 21 61.500 7Q50 11 38.500 7Z" fill="#0b0e14" opacity=".55"/>`,
   p:`<path d="M38.500 7L50 19 61.500 7Q50 11 38.500 7Z" fill="#0b0e14" opacity=".55"/><path d="M48.400 17H51.600V${k.d?.e?23:29}H48.400Z" fill="${g}" stroke="#0003" stroke-width=".5"/>${espelho(`<path d="M38 4.500L33 9.500 43 23 50 18Q42 12 38 4.500Z" fill="${g}" stroke="${borda(g)}" stroke-width=".7"/>`,100)}`}[q.g];
  return`<svg class="mb-cam ${c}" viewBox="0 0 100 124" aria-hidden="true"><defs><clipPath id="${id}"><path d="${CAM}"/></clipPath><clipPath id="${id}m"><path d="M-2 0H25V11.500C28 19 27 28 24 36L17 52-2 44Z"/></clipPath><linearGradient id="${id}l"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".14"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs><path d="M25 90Q50 95 75 90L80 120.500Q67 123.500 54.500 121.500L50 107 45.500 121.500Q33 123.500 20 120.500Z" fill="${k.s||k.c[0]}" stroke="#0006" stroke-width="1.200"/><path d="M50 94V107" stroke="#0003" stroke-width=".9"/><g clip-path="url(#${id})"><path d="M0 0H100V100H0Z" fill="${k.c[0]}"/><g transform="translate(23 7) scale(.54 .88)">${corpoDe(k)}</g>${duas(mg,mc,100)}<path d="M0 0H100V100H0Z" fill="url(#${id}l)"/></g><path d="${CAM}" fill="none" stroke="#0008" stroke-width="1.300" stroke-linejoin="round"/>${gola}${brasao(k,50,35.600,14,57,25,11.500)}${num===""?"":`<text x="50" y="72" text-anchor="middle" font-family="Bahnschrift,Arial Narrow,Arial,sans-serif" font-weight="700" font-size="29" fill="${cn}" stroke="${bo}" stroke-width="${new Set(pintura(k).map(x=>x[1])).size>1?3.500:0}" paint-order="stroke" stroke-linejoin="round">${num}</text>`}</svg>`};
-const cr=t=>String(t).startsWith("sel:")?null:`fotos/L_${t}.svg`;
+// escudo da federação só existe onde há os uniformes de verdade; no site público a seleção joga sem
+const cr=t=>String(t).startsWith("sel:")?globalThis.UNIX?`fotos/S_${arq(t.slice(4))}.png`:null:`fotos/L_${t}.svg`;
 // o retrato do jogador veste o titular
 V.uni=t=>{const k=globalThis.UNID?.[t]||String(t).startsWith("sel:")?UN.de(t)[0]:null;return k&&{busto:UN.busto(k)}};
 // botão de mesa em canvas, de raio r, já com o número
@@ -62,7 +63,7 @@ const NAC={Brasil:"liso,ffdc02,0a7a3c,,1c4fa0;liso,1c4fa0,ffffff,,ffffff",Argent
 const claro={p:"liso",c:["#f7f7f4","#1b2130","#1b2130"],s:"#f7f7f4"},escuro={p:"liso",c:["#1b2130","#ffffff","#ffffff"],s:"#1b2130"};
 const meu3=t=>G()?.uni3?.[t]||null;
 // junta o escudo e o acabamento (uniformes-detalhes.js) de cada um dos três uniformes
-const veste=(t,l,m)=>l.map((k,i)=>{const esc=cr(t);if(i==2&&m)return{...k,esc};const u=globalThis.UNIX?.[t],d=u?.[i];if(d)return{...k,...(d.k?le(d.k):{}),esc,d};
+const veste=(t,l,m)=>l.map((k,i)=>{const esc=cr(t);if(i==2&&m)return{...k,esc};const u=globalThis.UNIX?.[t],d=u?.[i];if(d)return{...k,...(d.k?le(d.k):{}),esc:d.z?`fotos/E_${arq(t)}_${i}.png`:esc,d};
  return{...k,esc,d:{g:u?.[0].g||["r","v","r","p"][(V.hash(String(t))>>>4)%4],om:u?.[0].om?k.c[1]:null}}});
 UN.de=(t,cor,cor2)=>{const s=String(t).startsWith("sel:")?NAC[t.slice(4)]:null,l=(s?s.split(";"):globalThis.UNID?.[t]||[]).map(le);if(!l.length)l.push({p:"liso",c:[cor||"#46536b",cor2||"#ffffff",cor2||"#ffffff"],s:cor||"#46536b"});if(l.length<2)l.push(lum(l[0].c[0])>170?{...escuro,c:[lum(l[0].c[1])<150?l[0].c[1]:"#1b2130","#ffffff","#ffffff"]}:{...claro,c:["#f7f7f4",lum(l[0].c[0])<170?l[0].c[0]:"#1b2130",l[0].c[0]]});const m=meu3(t);if(m)l[2]=m;else if(l.length<3)l.push(lum(l[0].c[0])<70||lum(l[1].c[0])<70?{p:"liso",c:["#d8f04a","#15161a","#15161a"],s:"#15161a"}:escuro);return veste(t,l.slice(0,3),m)};
 // média das cores do pano: serve pra saber se dois uniformes se confundem
