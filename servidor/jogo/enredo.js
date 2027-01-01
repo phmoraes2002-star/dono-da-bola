@@ -460,7 +460,7 @@ const vale=()=>{const g=G(),e=est(),s=e.at;if(e.ano!=g.ano||e.meu!=meu()){if(s)l
  else if(s&&g.fase!="temp")larga(s,"Ficou pra trás","Chegaram os playoffs, e agora todo mundo só pensa em uma coisa.");
  else if(s){const f=s.el.findIndex(i=>P(i)?.t!=meu());if(f>=0)larga(s,"Interrompida",`${J.sobre(s.ns[f])} foi embora antes de a história terminar.`)}};
 // chamado depois de cada jogo (técnico) ou de cada bloco (jogador). Devolve true se um capítulo abriu agora
-N.rodada=()=>{const g=G();if(!modo()||!meu()||meu()=="FA")return false;vale();if(g.fase!="temp")return false;const e=est();if(e.at?.abre&&g.rod>=e.at.lim)N.responde(-1);const s=e.at;
+N.rodada=()=>{const g=G();if(g.tc&&!J.es("hist",1)||!modo()||!meu()||meu()=="FA")return false;vale();if(g.fase!="temp")return false;const e=est();if(e.at?.abre&&g.rod>=e.at.lim)N.responde(-1);const s=e.at;
  if(s){if(!s.abre&&g.rod>=s.prox){s.abre=1;s.lim=g.rod+LIM();return true}return false}
  if(g.rod<e.prox||g.rod>62)return false;const h=H(),uso=k=>{const i=vi().indexOf(k);return i<0?99:i},l=Object.keys(h).filter(k=>uso(k)>4&&h[k].el(elenco())).map(k=>[uso(k)+az()*4,k]).sort((a,b)=>b[0]-a[0]);return l.length?!!N.comeca(l[0][1]):false};
 N.cena=()=>{const g=G(),s=g?.enr?.at;if(!modo()||!s||!s.abre||g.fase!="temp"||s.t0!=meu()||s.el.some(i=>P(i)?.t!=meu()))return null;const h=H()[s.k],n=h[s.no],x=ctx(s),quem=n.q=="a"?x.A:n.q=="b"?x.B:null,fl=typeof n.f=="function"?n.f(x):n.f[quem?.per.t]||n.f.direto;

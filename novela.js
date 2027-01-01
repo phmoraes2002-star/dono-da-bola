@@ -308,7 +308,7 @@ function abandona(s,pq,q){const g=G(),e=est(),t=saiu[pq]({q});const r={k:s.k,ano
 // ordem em que as histórias começaram (a mais recente primeiro): quem nunca apareceu passa na frente
 const vi=()=>{const e=est();return e.vi??=e.fim.map(f=>f.k)};
 N.comeca=k=>{const e=est(),e0=elenco();const el=H[k].el(e0);if(!el)return null;const v=vi();v.unshift(k);if(v.length>40)v.length=40;e.at={k,el:el.map(p=>p.id),no:"i",cap:1,f:{},log:[],desde:G().rod,lim:G().rod+6,abre:1};return e.at};
-N.rodada=()=>{const g=G();if(!g.meu||g.fase!="temp")return;const e=est();if(e.meu!=g.meu||e.ano!=g.ano){e.at=null;e.meu=g.meu;e.ano=g.ano;e.prox=3}
+N.rodada=()=>{const g=G();if(!J.es("hist",1)||!g.meu||g.fase!="temp")return;const e=est();if(e.meu!=g.meu||e.ano!=g.ano){e.at=null;e.meu=g.meu;e.ano=g.ano;e.prox=3}
  const s=e.at;if(s){const f=s.el.find(i=>P(i)?.t!=g.meu);if(f){abandona(s,"trocado",P(f)?sb(P(f)):"Ele");return}
   if(s.abre){if(g.rod>=s.lim)N.responde(-1)}else if(g.rod>=s.prox){s.abre=1;s.lim=g.rod+6}return}
  if(g.rod<e.prox||g.rod>66)return;const uso=k=>{const i=vi().indexOf(k);return i<0?99:i},l=Object.keys(H).filter(k=>uso(k)>4&&H[k].el(elenco())).map(k=>[uso(k)+az()*4,k]).sort((a,b)=>b[0]-a[0]);if(l.length)N.comeca(l[0][1])};
